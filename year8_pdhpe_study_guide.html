@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 8 PDHPE — Half Yearly Study Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #efefec;
+    --text: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --border: rgba(0,0,0,0.12);
+    --border-hover: rgba(0,0,0,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --ruok: #185FA5;
+    --ruok-bg: #E6F1FB;
+    --ruok-text: #0C447C;
+    --div-c: #0F6E56;
+    --div-bg: #E1F5EE;
+    --div-text: #085041;
+    --accent: #1a1a18;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg-secondary: #252523;
+      --bg-tertiary: #2c2c2a;
+      --text: #f0ede8;
+      --text-secondary: #b4b2a9;
+      --text-tertiary: #888780;
+      --border: rgba(255,255,255,0.1);
+      --border-hover: rgba(255,255,255,0.22);
+      --ruok-bg: #0C447C;
+      --ruok-text: #B5D4F4;
+      --div-bg: #085041;
+      --div-text: #9FE1CB;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* Header */
+  .header { margin-bottom: 2rem; }
+  .school-name { font-size: 12px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .main-title { font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: var(--text-secondary); }
+
+  /* Exam info strip */
+  .exam-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 2rem; }
+  @media (max-width: 500px) { .exam-strip { grid-template-columns: repeat(2, 1fr); } }
+  .info-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.85rem 1rem; }
+  .info-label { font-size: 10px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .info-val { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 4px; }
+  .tab { flex: 1; padding: 8px 12px; border-radius: 7px; border: none; background: transparent; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+  .tab.active { background: var(--text); color: var(--bg); }
+  .tab:hover:not(.active) { background: var(--bg-secondary); color: var(--text); }
+
+  /* Panel */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Section heading */
+  .section-label { font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; padding-left: 2px; }
+
+  /* Topic cards */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .topic-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.1rem; cursor: pointer; transition: border-color 0.15s; }
+  .topic-card:hover { border-color: var(--border-hover); }
+  .topic-card.expanded { border-color: var(--border-hover); }
+  .tc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .tc-badge { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .badge-ruok { background: var(--ruok-bg); color: var(--ruok-text); }
+  .badge-div { background: var(--div-bg); color: var(--div-text); }
+  .tc-chevron { font-size: 16px; color: var(--text-tertiary); transition: transform 0.2s; flex-shrink: 0; margin-top: 2px; }
+  .topic-card.expanded .tc-chevron { transform: rotate(180deg); }
+  .tc-name { font-size: 15px; font-weight: 600; color: var(--text); margin: 8px 0 4px; }
+  .tc-preview { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .tc-expand { display: none; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+  .topic-card.expanded .tc-expand { display: block; }
+  .kp-list { list-style: none; }
+  .kp-list li { font-size: 13px; color: var(--text-secondary); padding: 6px 0; border-bottom: 0.5px solid var(--border); line-height: 1.55; display: flex; gap: 8px; }
+  .kp-list li:last-child { border-bottom: none; }
+  .kp-list li::before { content: "→"; color: var(--text-tertiary); flex-shrink: 0; margin-top: 1px; }
+
+  /* Flashcards */
+  .flash-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .flash-filter { font-size: 13px; padding: 6px 10px; border-radius: var(--radius-md); border: 0.5px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .flash-count { font-size: 13px; color: var(--text-tertiary); margin-left: auto; }
+  .flash-prog { display: flex; gap: 3px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .prog-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.15s; }
+  .prog-dot.seen { background: var(--text-tertiary); }
+  .prog-dot.current { background: var(--text); }
+  .flashcard { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; min-height: 160px; cursor: pointer; transition: border-color 0.15s; user-select: none; }
+  .flashcard:hover { border-color: var(--border-hover); }
+  .fc-topic { font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
+  .fc-q { font-size: 16px; font-weight: 500; color: var(--text); line-height: 1.55; }
+  .fc-a { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--border); display: none; }
+  .flashcard.revealed .fc-a { display: block; }
+  .fc-hint { font-size: 12px; color: var(--text-tertiary); margin-top: 10px; }
+  .flash-btns { display: flex; gap: 8px; margin-top: 10px; }
+  .flash-btns button { flex: 1; padding: 9px; border-radius: var(--radius-md); border: 0.5px solid var(--border); background: var(--bg); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .flash-btns button:hover { background: var(--bg-secondary); color: var(--text); border-color: var(--border-hover); }
+
+  /* Outcomes */
+  .outcomes-note { font-size: 13px; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6; }
+  .outcome-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 0.5px solid var(--border); }
+  .outcome-row:first-child { padding-top: 0; }
+  .outcome-row:last-child { border-bottom: none; }
+  .outcome-code { font-size: 12px; font-weight: 600; color: var(--text); background: var(--bg-secondary); border-radius: 6px; padding: 3px 8px; white-space: nowrap; flex-shrink: 0; border: 0.5px solid var(--border); }
+  .outcome-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* Tips section */
+  .tips-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; margin-top: 1.5rem; }
+  .tips-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .tips-list { list-style: none; }
+  .tips-list li { font-size: 13px; color: var(--text-secondary); padding: 5px 0; line-height: 1.55; display: flex; gap: 8px; }
+  .tips-list li::before { content: "✦"; color: var(--text-tertiary); flex-shrink: 0; font-size: 10px; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="school-name">Christian Brothers' High School, Lewisham</div>
+    <div class="main-title">Year 8 PDHPE — Half Yearly Study Guide</div>
+    <div class="subtitle">NSW Active Outcomes 1 3E · Task 2 · 25% weighting</div>
+  </div>
+
+  <div class="exam-strip">
+    <div class="info-card"><div class="info-label">Due date</div><div class="info-val">3 Jun 2026</div></div>
+    <div class="info-card"><div class="info-label">Duration</div><div class="info-val">45 min</div></div>
+    <div class="info-card"><div class="info-label">Weighting</div><div class="info-val">25%</div></div>
+    <div class="info-card"><div class="info-label">Outcomes</div><div class="info-val">7 assessed</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('topics')"><i class="ti ti-book-2" aria-hidden="true"></i> Topics</button>
+    <button class="tab" onclick="switchTab('flashcards')"><i class="ti ti-cards" aria-hidden="true"></i> Flashcards</button>
+    <button class="tab" onclick="switchTab('outcomes')"><i class="ti ti-target" aria-hidden="true"></i> Outcomes</button>
+  </div>
+
+  <!-- TOPICS -->
+  <div id="tab-topics" class="panel active">
+    <div class="section-label">Term 1 — R U OK?</div>
+    <div class="topic-grid" id="term1-grid"></div>
+    <div class="section-label" style="margin-top:0.5rem;">Term 2 — Celebrating Diversity</div>
+    <div class="topic-grid" id="term2-grid"></div>
+    <div class="tips-box">
+      <div class="tips-title"><i class="ti ti-bulb" aria-hidden="true"></i> Exam tips</div>
+      <ul class="tips-list">
+        <li>Write full sentences — the exam rewards logical, cohesive responses, not just dot points.</li>
+        <li>For each topic, have a real-world example ready to illustrate your answer.</li>
+        <li>Use the R U OK? framework (Ask → Listen → Encourage → Check in) when answering help-seeking questions.</li>
+        <li>Link answers back to the outcomes — especially inclusivity, resilience, and respectful relationships.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="tab-flashcards" class="panel">
+    <div class="flash-header">
+      <select class="flash-filter" id="flash-filter" onchange="filterCards()">
+        <option value="all">All topics (60 cards)</option>
+        <option value="ruok">R U OK? only</option>
+        <option value="diversity">Celebrating Diversity only</option>
+      </select>
+      <span class="flash-count" id="flash-count"></span>
+    </div>
+    <div class="flash-prog" id="flash-prog"></div>
+    <div class="flashcard" id="flashcard" onclick="revealCard()">
+      <div class="fc-topic" id="fc-topic"></div>
+      <div class="fc-q" id="fc-q"></div>
+      <div class="fc-a" id="fc-a"></div>
+      <div class="fc-hint" id="fc-hint">Tap to reveal answer</div>
+    </div>
+    <div class="flash-btns">
+      <button onclick="navCard(-1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Prev</button>
+      <button onclick="navCard(1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div id="tab-outcomes" class="panel">
+    <p class="outcomes-note">These 7 outcomes will be assessed. Make sure you can demonstrate each one through your answers.</p>
+    <div id="outcomes-list"></div>
+  </div>
+</div>
+
+<script>
+const topics = {
+  ruok: [
+    { name:"Loss and grief", preview:"Understanding emotional responses to loss and healthy coping strategies.", points:["Loss includes death, relationship breakdowns, health changes, or life transitions","Grief is a natural emotional response — sadness, anger, denial, bargaining, acceptance (Kübler-Ross stages)","Healthy coping: talking to trusted people, expressing emotions, seeking support services","Everyone grieves differently — there is no 'right' way or fixed timeline","Support services include school counsellors, Lifeline (13 11 14), and Beyond Blue"] },
+    { name:"Resilience", preview:"Building the capacity to bounce back from adversity and challenges.", points:["Resilience is the ability to adapt and recover from difficulties, trauma, or stress","Factors that build resilience: positive relationships, self-belief, problem-solving skills","Growth mindset — viewing challenges as opportunities to learn and improve","Strategies: setting realistic goals, practising self-care, maintaining social connections","Resilience is a skill that can be developed over time, not a fixed trait"] },
+    { name:"Empowering yourself and others", preview:"Taking positive action to support your own and others' wellbeing.", points:["Empowerment means taking control of your choices and influencing your environment","R U OK? — a framework for checking in: Ask, Listen, Encourage action, Check in","Help-seeking is a sign of strength, not weakness","Active listening: giving full attention, not interrupting, validating feelings","Being an upstander — speaking up or getting help when someone is struggling"] },
+    { name:"Ethical behaviour", preview:"Acting with honesty, fairness and respect in all situations.", points:["Ethics involves principles of right and wrong that guide decision-making","Ethical dilemmas arise when values conflict — weigh consequences for all involved","Empathy: understanding and sharing another person's perspective and feelings","Integrity: acting consistently with your values even when no one is watching","Ethical behaviour in digital spaces — cyberbullying, privacy, and online respect"] },
+    { name:"My sense of belonging and community", preview:"The importance of connection and identity within groups and communities.", points:["Belonging is a fundamental human need — feeling accepted and valued by others","Community provides identity, support, shared values, and a sense of purpose","Protective factors: strong family bonds, positive peer relationships, school connection","Social isolation is a risk factor for poor mental health — connection is protective","Strategies to build belonging: join clubs, volunteer, participate in community events"] },
+    { name:"Body image", preview:"Developing a positive and realistic perception of your own body.", points:["Body image is how you see, think, and feel about your physical appearance","Media often promotes unrealistic, narrow ideals of beauty that affect self-esteem","Negative body image is linked to disordered eating, anxiety, and low self-worth","Critical media literacy: questioning and analysing media messages about bodies","Strategies: focus on what your body can do, surround yourself with positive influences"] }
+  ],
+  diversity: [
+    { name:"Positive and respectful relationships", preview:"Understanding the qualities and behaviours that make relationships healthy.", points:["Healthy relationships are built on trust, respect, open communication, and equality","Signs of unhealthy relationships: control, jealousy, dishonesty, disrespect, or fear","Consent is essential in all relationships — it must be freely given, reversible, and ongoing","Communication skills: assertiveness, active listening, conflict resolution","Rights and responsibilities in relationships — both people deserve safety and respect"] },
+    { name:"Gender stereotypes in the media", preview:"Critically analysing how media portrays gender and its real-world impact.", points:["Gender stereotypes are oversimplified assumptions about how males/females should behave","Media reinforces stereotypes through advertising, film, social media, and sport coverage","Stereotypes limit individuals and can lead to discrimination and harmful expectations","Critical media literacy: identify stereotypes, question who benefits, and challenge them","Gender is a spectrum — identity, expression, and roles are diverse and personal"] },
+    { name:"Kinship and extended family structures", preview:"Appreciating the diverse ways families and communities are structured.", points:["Kinship refers to family relationships by blood, marriage, adoption, or cultural ties","Family structures vary: nuclear, single-parent, blended, same-sex, extended, foster","In many Aboriginal and Torres Strait Islander cultures, kinship is central to identity and responsibility","Extended family networks provide social support, cultural transmission, and belonging","All family structures can be loving, supportive, and valid regardless of their form"] },
+    { name:"Bullying and harassment", preview:"Recognising, preventing, and responding to bullying in all its forms.", points:["Bullying is repeated, intentional behaviour to harm someone where a power imbalance exists","Types: physical, verbal, social/relational, cyberbullying","Bystanders play a key role — witnessing and not acting can enable bullying to continue","Upstander strategies: speak up, walk away with the target, seek adult help","Reporting pathways at school: teacher, year coordinator, school counsellor, principal"] },
+    { name:"Valuing diversity and promoting inclusivity", preview:"Celebrating difference and creating environments where everyone belongs.", points:["Diversity includes differences in race, ethnicity, religion, gender, sexuality, ability, and culture","Inclusion means actively welcoming and valuing everyone's participation and contribution","Prejudice is pre-judging others; discrimination is acting on that prejudice — both cause harm","Anti-discrimination laws in Australia protect people from unfair treatment","Strategies to promote inclusion: education, empathy, challenging stereotypes, allyship"] },
+    { name:"Community participation and connection", preview:"The benefits of being an active and engaged member of your community.", points:["Community participation improves mental health, builds skills, and strengthens social ties","Types of participation: volunteering, local clubs, sporting groups, cultural events","Social capital refers to the networks, norms, and trust that build strong communities","Young people as agents of change — advocacy, leadership, and civic engagement","Digital communities also provide connection but must be navigated safely and critically"] }
+  ]
+};
+
+const outcomes = [
+  { code:"PD4-1", desc:"Examines and evaluates strategies to manage current and future challenges." },
+  { code:"PD4-2", desc:"Examines and demonstrates the role help-seeking strategies and behaviours play in supporting themselves and others." },
+  { code:"PD4-3", desc:"Investigates effective strategies to promote inclusivity, equality and respectful relationships." },
+  { code:"PD4-6", desc:"Recognises how contextual factors influence attitudes and behaviours and proposes strategies to enhance health, safety, wellbeing and participation in physical activity." },
+  { code:"PD4-7", desc:"Investigates health practices, behaviours and resources to promote health, safety, wellbeing and physically active communities." },
+  { code:"PD4-9", desc:"Demonstrates self-management skills to effectively manage complex situations." },
+  { code:"PD4-10", desc:"Applies and refines interpersonal skills to assist themselves and others to interact respectfully and promote inclusion in a variety of groups or contexts." }
+];
+
+const allCards = [
+  ...topics.ruok.flatMap(t => t.points.map(p => ({ cat:'ruok', topic:t.name, a:p }))),
+  ...topics.diversity.flatMap(t => t.points.map(p => ({ cat:'diversity', topic:t.name, a:p })))
+];
+
+let filtered = [...allCards], idx = 0;
+
+function renderTopics(arr, id, cat) {
+  document.getElementById(id).innerHTML = arr.map((t,i) => `
+    <div class="topic-card" id="${cat}-${i}" onclick="toggle('${cat}-${i}')">
+      <div class="tc-top">
+        <span class="tc-badge ${cat==='ruok'?'badge-ruok':'badge-div'}">${cat==='ruok'?'R U OK?':'Diversity'}</span>
+        <i class="ti ti-chevron-down tc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-preview">${t.preview}</div>
+      <div class="tc-expand">
+        <ul class="kp-list">${t.points.map(p=>`<li><span>${p}</span></li>`).join('')}</ul>
+      </div>
+    </div>`).join('');
+}
+
+function toggle(id) { document.getElementById(id).classList.toggle('expanded'); }
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['topics','flashcards','outcomes'][i]===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function filterCards() {
+  const f = document.getElementById('flash-filter').value;
+  filtered = f==='all'?[...allCards]:allCards.filter(c=>c.cat===f);
+  idx = 0; renderCard();
+}
+
+function renderCard() {
+  if (!filtered.length) return;
+  const c = filtered[idx];
+  document.getElementById('fc-topic').textContent = c.topic + ' · ' + (c.cat==='ruok'?'R U OK?':'Celebrating Diversity');
+  document.getElementById('fc-q').textContent = 'What is a key knowledge point for this topic?';
+  document.getElementById('fc-a').textContent = c.a;
+  document.getElementById('fc-hint').textContent = 'Tap to reveal answer';
+  document.getElementById('flash-count').textContent = (idx+1)+' / '+filtered.length;
+  document.getElementById('flashcard').classList.remove('revealed');
+  const prog = document.getElementById('flash-prog');
+  prog.innerHTML = filtered.map((_,i)=>`<div class="prog-dot${i<idx?' seen':i===idx?' current':''}"></div>`).join('');
+}
+
+function revealCard() {
+  const card = document.getElementById('flashcard');
+  if (!card.classList.contains('revealed')) {
+    card.classList.add('revealed');
+    document.getElementById('fc-hint').textContent = 'Tap to go next';
+  } else { navCard(1); }
+}
+
+function navCard(d) { idx=(idx+d+filtered.length)%filtered.length; renderCard(); }
+
+function renderOutcomes() {
+  document.getElementById('outcomes-list').innerHTML = outcomes.map(o=>`
+    <div class="outcome-row">
+      <span class="outcome-code">${o.code}</span>
+      <span class="outcome-desc">${o.desc}</span>
+    </div>`).join('');
+}
+
+renderTopics(topics.ruok,'term1-grid','ruok');
+renderTopics(topics.diversity,'term2-grid','diversity');
+renderOutcomes();
+filterCards();
+</script>
+</body>
+</html>
